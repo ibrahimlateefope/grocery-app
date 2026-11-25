@@ -1,7 +1,16 @@
 import { ItemsList } from "./ItemsList";
-export const Content = ({ list, handleChecked, deleteList}) => {
+import { AddList } from "./AddList";
+export const Content = ({
+  list,
+  handleChecked,
+  deleteList,
+  addList,
+  handleAdd,
+  newItem,
+}) => {
   return (
     <main className="grow">
+      <AddList addList={addList} handleAdd={handleAdd} newItem={newItem} />
       {list.length ? (
         <ItemsList
           list={list}

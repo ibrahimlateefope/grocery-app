@@ -3,23 +3,23 @@ import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { Content } from "./Content";
 function App() {
-  const [items, setItems] = useState([
-    {
-      id: 1,
-      checked: true,
-      item: "One half pound bag of Cocoa Covered Almonds Unsalted",
-    },
-    {
-      id: 2,
-      checked: false,
-      item: "Item 2",
-    },
-    {
-      id: 3,
-      checked: false,
-      item: "Item 3",
-    },
-  ]);
+  const [items, setItems] = useState(JSON.parse(localStorage.getItem("shoppingList")));
+  const [newItem, setNewItem] = useState("");
+  const setAndSaveItems = (itemToSave) => {
+    setItems(itemToSave);
+    localStorage.setItem("shoppingList", JSON.stringify(itemToSave));
+  };
+  const handleAdd = (e) => {
+    setNewItem(e.target.value);
+  };
+  const addList = (e) => {
+    e.preventDefault();
+    const id = crypto.randomUUID();
+    const newItemObj = { id, checked: false, item: newItem };
+    const listItem = [...items, newItemObj];
+    setAndSaveItems(listItem);
+    setNewItem("");
+  };
   const handleChecked = (id) => {
     const listItem = items.map((l) =>
       l.id === id ? { ...l, checked: !l.checked } : l,
@@ -39,8 +39,11 @@ function App() {
         list={items}
         handleChecked={handleChecked}
         deleteList={deleteList}
+        addList={addList}
+        handleAdd={handleAdd}
+        newItem={newItem}
       />
-      <Footer />
+      <Footer items={items} />
     </div>
   );
 }
