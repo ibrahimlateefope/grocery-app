@@ -1,5 +1,6 @@
 import { ItemsList } from "./ItemsList";
 import { AddList } from "./AddList";
+import { Search } from "./Search";
 export const Content = ({
   list,
   handleChecked,
@@ -7,10 +8,13 @@ export const Content = ({
   addList,
   handleAdd,
   newItem,
+  search,
+  handleSearch,
 }) => {
   return (
     <main className="grow">
       <AddList addList={addList} handleAdd={handleAdd} newItem={newItem} />
+      <Search search={search} handleSearch={handleSearch} />
       {list.length ? (
         <ItemsList
           list={list}
@@ -19,7 +23,7 @@ export const Content = ({
         />
       ) : (
         <p className="mt-4 text-2xl font-bold text-center">
-          Your list is empty.
+          {search?"No matching items found.":"Your list is empty"}
         </p>
       )}
     </main>

@@ -24,7 +24,7 @@ export const ItemsList = ({ list, handleChecked, deleteList }) => {
             <FaTrashAlt
               onClick={() => deleteList(id)}
               className="size-20 shrink-0 text-blue-600"
-              arial-label={`Delete {item}`}
+              aria-label={`Delete ${item}`}
             >
               Delete
             </FaTrashAlt>

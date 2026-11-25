@@ -9,7 +9,7 @@ export const AddList = ({ addList, handleAdd, newItem }) => {
         className="grow border-2 border-blue-600 p-4 text-2xl rounded-md"
         placeholder="Add Item"
         required
-        autofocus
+        autoFocus
       />
       <button
         type="submit"
