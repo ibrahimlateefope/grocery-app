@@ -12,7 +12,7 @@ export const Content = ({
   handleSearch,
 }) => {
   return (
-    <main className="grow">
+    <div className="grow">
       <AddList addList={addList} handleAdd={handleAdd} newItem={newItem} />
       <Search search={search} handleSearch={handleSearch} />
       {list.length ? (
@@ -23,9 +23,9 @@ export const Content = ({
         />
       ) : (
         <p className="mt-4 text-2xl font-bold text-center">
-          {search?"No matching items found.":"Your list is empty"}
+          {search ? "No matching items found." : "Your list is empty"}
         </p>
       )}
-    </main>
+    </div>
   );
 };

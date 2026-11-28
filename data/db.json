@@ -1,0 +1,15 @@
+{
+  "items": [
+    {
+      "id": "1",
+      "checked": false,
+      "item": "Almonds, Unsalted, in the blue bag"
+    },
+    {
+      "id": "AomOMkxmusM",
+      "checked": false,
+      "item": "New terror"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
